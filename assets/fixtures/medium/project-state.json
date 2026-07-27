@@ -1,0 +1,68 @@
+{
+  "project": "Saved filter drawer",
+  "intake_mode": "EXISTING_PROJECT_ADOPTION",
+  "state_directory": ".visual-coding/",
+  "canonical_format": "MARKDOWN",
+  "canonical_artifact": ".visual-coding/project-state.md",
+  "json_generation_reason": "SCHEMA_VALIDATION",
+  "last_updated": "2026-07-27",
+  "current_stage": "QA_DELIVERY",
+  "project_size": "MEDIUM",
+  "target_delivery_level": "DEMO_READY",
+  "current_workflow_classification": "AUTO_PROCEED",
+  "current_permission_disposition": "NOT_APPLICABLE",
+  "goal": "Add reusable saved filters without changing search-result behavior.",
+  "primary_scenario": "A returning user applies a saved filter from a drawer.",
+  "authoritative_sources": [{ "location": "product/filter-drawer-spec.md", "authority": "AUTHORITATIVE", "note": "Requirements" }, { "location": "design/filter-drawer.png", "authority": "REFERENCE", "note": "Visual direction" }],
+  "stage_evidence": ["The adopted app is working; the feature and fresh-context QA are complete."],
+  "size_evidence": ["Multiple modules, user-visible behavior, a visual checkpoint, and protected search behavior."],
+  "adopted_baseline": {
+    "current_working_state": "Search, filters, pagination, and analytics work before the saved-filter addition.",
+    "current_selected_direction": "Use the existing side-panel pattern.",
+    "known_constraints": ["Existing design tokens", "Keyboard navigation"],
+    "protected_existing_behavior": ["Search ranking", "Pagination URLs", "Analytics event names"],
+    "unresolved_issues": ["Cross-device sync is not implemented"],
+    "historical_completeness": "PARTIAL",
+    "stage_evidence": ["Existing production-like behavior and approved feature requirements place the work after exploration."]
+  },
+  "stage_assessment": { "entry_criteria_met": ["Implementation and visual checkpoint complete"], "exit_criteria_met": ["Criteria mapped", "Required partial waived", "Delivery approved"], "unmet_exit_criteria": [], "iteration_requested": false },
+  "confirmed_decisions": [{ "statement": "Use the existing side-panel pattern.", "evidence": "M-D1-r1" }],
+  "assumptions": [],
+  "open_questions": [{ "question": "When should mobile focus behavior be fully corrected?", "blocking": false, "owner_or_resolution": "Follow-up M-F1" }],
+  "constraints": ["Use existing tokens", "Preserve keyboard operation"],
+  "protected_scope": ["Search ranking", "Pagination URLs", "Analytics event names"],
+  "exploration": {
+    "selected_direction": ["Existing side-panel with explicit Apply action"],
+    "rejected_directions": [{ "direction": "Inline chips only", "reason": "Insufficient management space", "historical_status": "KNOWN" }],
+    "references": [{ "location": "design/filter-drawer.png", "intended_use": "Hierarchy and checkpoint" }],
+    "mvp_visual_principles": ["Reuse tokens", "Keep results visually stable"],
+    "deferred_polish": ["Saved-filter reordering animation"]
+  },
+  "mvp_scope": ["Drawer", "Apply saved filter", "Keyboard support", "Desktop and mobile demo viewports", "Visual checkpoint"],
+  "renewed_iteration_scope": [],
+  "optional_work": [{ "id": "M-O1", "description": "Cross-device filter sync", "state": "DEFERRED", "activated_by": null, "activation_decision_id": null }],
+  "role_assignments": [
+    { "role": "STRATEGIST", "owner": "ChatGPT", "primary_tool_or_context": "Strategy chat", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Clarify direction"], "inputs": ["Feature request"], "outputs": ["Scenario"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "ANALYST", "owner": "Codex", "primary_tool_or_context": "Repository analysis context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Inspect affected modules"], "inputs": ["Repository", "Spec"], "outputs": ["Plan M-1"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "EXECUTOR", "owner": "Codex", "primary_tool_or_context": "Implementation context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Implement plan M-1"], "inputs": ["Handoff M-H1"], "outputs": ["Feature"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "HUMAN_REVIEWER", "owner": "Design owner", "primary_tool_or_context": "Human visual review", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Approve visual checkpoint"], "inputs": ["Rendered drawer"], "outputs": ["M-D1"], "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Separate visual authority" },
+    { "role": "PRODUCT_REVIEWER", "owner": "ChatGPT", "primary_tool_or_context": "Fresh product review", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Check product logic"], "inputs": ["QA evidence"], "outputs": ["Review"], "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Fresh context" },
+    { "role": "TECHNICAL_QA_REVIEWER", "owner": "Codex", "primary_tool_or_context": "Fresh QA context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Run app and checks"], "inputs": ["Feature", "Plan M-1"], "outputs": ["QA report"], "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Fresh from Executor" }
+  ],
+  "qa_independence_assessment": { "fresh_context_required": true, "triggers": ["MULTIPLE_FILES_OR_MODULES", "USER_VISIBLE_BEHAVIOR", "VISUAL_CHECKPOINT", "PROTECTED_SCOPE", "SUBMISSION_DEMO_DEPLOYMENT_RELEASE"], "rationale": "Several mandatory medium-project triggers apply." },
+  "approval_authorities": { "visual_decisions": "Design owner", "product_decisions": "Product owner", "technical_approvals": "Engineering owner", "final_delivery": "Product owner" },
+  "permission_policy": {
+    "automatic_permission_enabled": true,
+    "approved_project_roots": ["project-root"],
+    "approved_network_destinations": [],
+    "allowlist": ["READ_LIST_SEARCH_PROJECT", "EDIT_APPROVED_SCOPE", "CREATE_APPROVED_PROJECT_FILES", "RUN_LOCAL_CHECKS_AND_DEMO", "INSPECT_LOGS_AND_OUTPUT", "RETRY_APPROVED_NETWORK", "REVERSIBLE_LOCAL_FIX"],
+    "denylist": ["OUTSIDE_PROJECT_ACCESS", "SECRETS_CREDENTIALS_ENV", "DESTRUCTIVE_IMPORTANT_FILES_OR_DATA", "GIT_PUSH_OR_EXTERNAL_WRITES", "DEPLOYMENT_OR_PUBLISHING", "AUTHENTICATION_OR_PAYMENT", "MIGRATIONS", "SYSTEM_LEVEL_INSTALL_OR_PERMISSIONS", "NEW_OR_UNKNOWN_NETWORK_DESTINATIONS", "PROTECTED_SCOPE_MODIFICATION", "UNCLEAR_COMMAND_OR_EXTERNAL_EFFECTS"]
+  },
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "decisions": [
+    { "decision_id": "M-PLAN-D1", "covered_domains": ["PRODUCT"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "ACTIVE", "revision": "r1", "rationale": "Approve demo-ready scope and plan M-1.", "workflow_classification": "HUMAN_PRODUCT_DECISION", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "SINGLE_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "M-1", "approving_authority": "Product owner", "decided_by": "Product owner", "authority_valid": true, "limitations_or_excluded_domains": ["Cross-device sync is deferred"], "affected_artifacts": [".visual-coding/implementation-plan.md"], "previous_decision_ids": [], "superseded_by": null, "restores_decision_id": null },
+    { "decision_id": "M-D1", "covered_domains": ["VISUAL"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "ACTIVE", "revision": "r1", "rationale": "The rendered hierarchy matches the approved direction.", "workflow_classification": "HUMAN_VISUAL_REVIEW", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "SINGLE_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "M-1", "approving_authority": "Design owner", "decided_by": "Design owner", "authority_valid": true, "limitations_or_excluded_domains": ["Does not approve mobile limitation or final delivery"], "affected_artifacts": [".visual-coding/implementation-plan.md", ".visual-coding/qa-report.md"], "previous_decision_ids": [], "superseded_by": null, "restores_decision_id": null }
+  ],
+  "artifacts": { "implementation_plan": ".visual-coding/implementation-plan.md", "current_handoff": ".visual-coding/handoff-m-1.md", "qa_report": ".visual-coding/qa-report.md", "json_mirror": "assets/fixtures/medium/project-state.json" },
+  "next_action": { "responsible_role": "Product owner", "action": "Accept delivery with recorded limitation", "required_workflow_classification": "AUTO_PROCEED", "permission_disposition": "NOT_APPLICABLE" }
+}

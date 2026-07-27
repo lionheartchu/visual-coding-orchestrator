@@ -1,0 +1,32 @@
+{
+  "project": "Interactive timeline focus lens",
+  "qa_report_id": "L-Q1",
+  "delivery_revision": "L-R1",
+  "plan_revision": "L-1",
+  "target_delivery_level": "DEMO_READY",
+  "acceptance_criteria_ref": ".visual-coding/implementation-plan.md#acceptance-criteria",
+  "technical_qa_reviewer": { "role": "TECHNICAL_QA_REVIEWER", "owner": "Codex", "tool_or_context": "Independent Codex QA context", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "independence_note": "QA is separate from the Codex fallback Executor context.",
+  "criterion_evidence": [
+    { "criterion_id": "L-C1", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The lens magnifies a region while retaining context.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Pointer focus-lens flow"], "technical_checks": ["Interaction suite"] }, "evidence": ["Pointer scenarios pass"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "L-C2", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Keyboard users move and dismiss the lens without command regressions.", "target_scope": { "environments": ["Local demo", "Test suite"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Keyboard focus-lens flow"], "technical_checks": ["Keyboard suite"] }, "evidence": ["Keyboard suite passes"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "L-C3", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Visual hierarchy and falloff match the restored direction.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Dense selected region"], "technical_checks": ["Human visual review"] }, "evidence": ["L-D2 and approved key states"], "status": "PASS", "reviewer": "Product and visual director", "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "L-C4", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Dense timeline remains within frame budget.", "target_scope": { "environments": ["Performance harness"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Dense timeline"], "technical_checks": ["Performance harness"] }, "evidence": ["Frame budget met"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "L-C5", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Export and event schema remain unchanged.", "target_scope": { "environments": ["Test suite", "Diff"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Export timeline"], "technical_checks": ["Export regression", "Protected diff"] }, "evidence": ["Export suite passes", "Protected diff clean"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null }
+  ],
+  "accepted_limitation_waivers": [],
+  "technical_health": [{ "name": "Build, interaction, performance, export", "method": "Existing commands", "status": "PASS", "evidence": ["All checks pass"], "reviewer": "Local checks", "reviewer_type": "AUTOMATED_CHECK", "reviewer_independence": "INDEPENDENT" }],
+  "regression_and_protected_scope": { "status": "PASS", "evidence": ["Protected checks pass"], "notes": [], "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "product_logic": { "status": "PASS", "evidence": ["Primary scenario retains context"], "notes": [], "reviewer": "ChatGPT", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "visual_review": { "status": "PASS", "reviewer": "Product and visual director", "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "direction_or_reference": ["references/focus-lens-keyframe.png"], "evidence": ["L-D2"], "notes": [] },
+  "optional_work": [{ "id": "L-O1", "state": "UNACTIVATED", "evidence_or_note": "Persistence remains outside the bounded phase." }],
+  "issues": [],
+  "final_delivery_approval": { "recorded_authority": "Product and visual director", "decided_by": "Product and visual director", "status": "APPROVED", "authority_valid": true, "evidence": "L-R1 approved" },
+  "required_criteria_satisfied_or_waived": true,
+  "required_checks_not_run": [],
+  "required_approvals_pending": [],
+  "protected_scope_safe": true,
+  "final_disposition": "DELIVER",
+  "final_disposition_rationale": "All required criteria pass with independent QA and explicit product/visual approval.",
+  "next_action": { "responsible_role": "Product and visual director", "action": "Accept bounded phase" }
+}

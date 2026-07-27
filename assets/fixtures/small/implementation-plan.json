@@ -1,0 +1,39 @@
+{
+  "project": "Skill trigger refinement",
+  "plan_revision": "S-1",
+  "status": "APPROVED",
+  "current_stage": "QA_DELIVERY",
+  "target_delivery_level": "WORKING_MVP",
+  "prepared_by": "Codex Analyst",
+  "approved_by": "Project owner",
+  "approval_decision_id": "S-D1",
+  "approval_evidence": "Formal product approval S-D1-r1",
+  "permission_policy_ref": ".visual-coding/project-state.md#permission-policy",
+  "confirmed_inputs": ["Only frontmatter may change."],
+  "assumptions": [],
+  "constraints": ["Valid concise YAML"],
+  "goal": "Clarify one GitHub Skill trigger without changing behavior.",
+  "mvp_scope": ["Edit description", "Validate on the user's local macOS environment"],
+  "renewed_iteration_scope": [],
+  "criteria": [
+    { "id": "S-C1", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The description names unresolved PR review feedback as a trigger.", "target_scope": { "environments": ["User local demo"], "platforms": ["macOS"], "viewports": [], "user_scenarios": ["Parse and inspect Skill trigger"], "technical_checks": ["YAML parse"] }, "verification": "Parse frontmatter on the user's Mac." },
+    { "id": "S-C2", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The Skill body and resources remain unchanged.", "target_scope": { "environments": ["Local repository"], "platforms": ["macOS"], "viewports": [], "user_scenarios": ["Inspect bounded diff"], "technical_checks": ["Link check", "Diff inspection"] }, "verification": "Inspect diff and links." },
+    { "id": "S-C3", "requiredness": "OPTIONAL", "optional_state": "UNACTIVATED", "expected_outcome": "The Skill also parses on Windows.", "target_scope": { "environments": ["Local validation"], "platforms": ["Windows"], "viewports": [], "user_scenarios": ["Parse Skill frontmatter"], "technical_checks": ["YAML parse"] }, "verification": "Optional Windows smoke validation." }
+  ],
+  "visual_direction": { "confirmed_direction": ["Preserve Markdown hierarchy"], "mvp_principles": ["No redesign"], "references": [], "human_review_required": false, "named_checkpoint": null },
+  "protected_scope": ["Workflow body", "Bundled resources"],
+  "optional_work": [{ "id": "S-O1", "description": "Run a Windows smoke validation", "state": "UNACTIVATED", "activated_by": null, "activation_decision_id": null }],
+  "out_of_scope": ["Workflow rewrite", "Required Windows support"],
+  "technical_feasibility": { "implementation_complexity": "LOW", "major_constraints": ["Frontmatter must remain valid"], "expected_impact_area": ["SKILL.md description"], "primary_risks": ["Overbroad trigger"], "simpler_alternatives": ["Keep current wording"], "recommended_implementation_depth": "One bounded metadata edit", "expected_cost_or_effort": "LOW", "tradeoffs": ["Precision over broader triggering"] },
+  "completion_definition": ["Required macOS-scoped criteria pass", "Optional Windows validation does not block delivery"],
+  "implementation_accounting": [
+    { "criterion_id": "S-C1", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex", "next_action": null },
+    { "criterion_id": "S-C2", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex", "next_action": null },
+    { "criterion_id": "S-C3", "requiredness": "OPTIONAL", "optional_state": "UNACTIVATED", "execution_basis": "NOT_EXECUTABLE", "resolution": "NOT_EXECUTABLE", "owner": null, "next_action": null }
+  ],
+  "plan_steps": [
+    { "id": "S-P1", "owner": "Codex", "executable_criterion_ids": ["S-C1", "S-C2"], "inputs": ["Approved wording"], "files_or_surfaces": ["SKILL.md frontmatter"], "expected_result": "Precise trigger", "validation": ["YAML parse", "Link check", "Diff inspection"], "dependencies": [], "approval_boundary": "Stop if workflow semantics change" }
+  ],
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "risks": [{ "risk": "Trigger becomes too broad", "likelihood_impact": "Low/medium", "mitigation": "Use task-specific wording", "rollback": "Restore prior description" }]
+}

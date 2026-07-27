@@ -1,0 +1,41 @@
+{
+  "project": "Interactive timeline focus lens",
+  "plan_revision": "L-1",
+  "status": "APPROVED",
+  "current_stage": "QA_DELIVERY",
+  "target_delivery_level": "DEMO_READY",
+  "prepared_by": "Codex Analyst",
+  "approved_by": "Product and visual director",
+  "approval_decision_id": "L-D2",
+  "approval_evidence": "Multi-domain approval L-D2-r1",
+  "permission_policy_ref": ".visual-coding/project-state.md#permission-policy",
+  "confirmed_inputs": ["Restore local lens", "Protect export, keyboard, and schema"],
+  "assumptions": [],
+  "constraints": ["Frame budget", "Existing event model"],
+  "goal": "Deliver a demo-ready local focus-lens phase.",
+  "mvp_scope": ["Pointer lens", "Keyboard parity", "Performance guardrail", "Human checkpoint"],
+  "renewed_iteration_scope": [],
+  "criteria": [
+    { "id": "L-C1", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The lens magnifies a region while retaining context.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Pointer focus-lens flow"], "technical_checks": ["Interaction suite"] }, "verification": "Run pointer scenarios." },
+    { "id": "L-C2", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Keyboard users move and dismiss the lens without command regressions.", "target_scope": { "environments": ["Local demo", "Test suite"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Keyboard focus-lens flow"], "technical_checks": ["Keyboard suite"] }, "verification": "Run keyboard checks." },
+    { "id": "L-C3", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Visual hierarchy and falloff match the restored direction.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Dense selected region"], "technical_checks": ["Human visual review"] }, "verification": "Review key states." },
+    { "id": "L-C4", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Dense timeline remains within frame budget.", "target_scope": { "environments": ["Performance harness"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Dense timeline"], "technical_checks": ["Performance harness"] }, "verification": "Run performance harness." },
+    { "id": "L-C5", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Export and event schema remain unchanged.", "target_scope": { "environments": ["Test suite", "Diff"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Export timeline"], "technical_checks": ["Export regression", "Protected diff"] }, "verification": "Run export checks and inspect diff." }
+  ],
+  "visual_direction": { "confirmed_direction": ["Restored local lens with restrained falloff"], "mvp_principles": ["Readable labels", "Stable context"], "references": ["references/focus-lens-keyframe.png"], "human_review_required": true, "named_checkpoint": "Focus-lens key states" },
+  "protected_scope": ["Export rendering", "Keyboard commands", "Event schema"],
+  "optional_work": [{ "id": "L-O1", "description": "Persist lens settings", "state": "UNACTIVATED", "activated_by": null, "activation_decision_id": null }],
+  "out_of_scope": ["Persistent settings", "Deployment", "Global zoom"],
+  "technical_feasibility": { "implementation_complexity": "HIGH", "major_constraints": ["Frame budget", "Protected input and export paths"], "expected_impact_area": ["Renderer", "Interaction layer", "Tests"], "primary_risks": ["Performance regression", "Input conflict"], "simpler_alternatives": ["Static event inspector"], "recommended_implementation_depth": "Bounded demo-ready renderer using current architecture", "expected_cost_or_effort": "HIGH", "tradeoffs": ["Limit polish and persistence to preserve speed and maintainability"] },
+  "completion_definition": ["All required criteria pass", "Independent QA and human review complete"],
+  "implementation_accounting": [
+    { "criterion_id": "L-C1", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Approved Executor", "next_action": null },
+    { "criterion_id": "L-C2", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Approved Executor", "next_action": null },
+    { "criterion_id": "L-C3", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Approved Executor", "next_action": null },
+    { "criterion_id": "L-C4", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Approved Executor", "next_action": null },
+    { "criterion_id": "L-C5", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Approved Executor", "next_action": null }
+  ],
+  "plan_steps": [{ "id": "L-P1", "owner": "Approved Executor", "executable_criterion_ids": ["L-C1", "L-C2", "L-C3", "L-C4", "L-C5"], "inputs": ["Plan L-1"], "files_or_surfaces": ["Renderer", "Interaction", "Tests"], "expected_result": "Demo-ready local lens", "validation": ["Interaction", "Performance", "Visual", "Protected regressions"], "dependencies": [], "approval_boundary": "Stop before protected or architectural changes" }],
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "risks": [{ "risk": "Executor primary tool becomes unavailable", "likelihood_impact": "Medium/medium", "mitigation": "Use approved Codex fallback with a new handoff", "rollback": "Return to last verified implementation state" }]
+}

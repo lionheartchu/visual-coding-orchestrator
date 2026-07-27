@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/visual-coding-orchestrator/qa-report.schema.json",
+  "title": "Scoped Final QA Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "qa_report_id",
+    "delivery_revision",
+    "plan_revision",
+    "target_delivery_level",
+    "acceptance_criteria_ref",
+    "technical_qa_reviewer",
+    "independence_note",
+    "criterion_evidence",
+    "accepted_limitation_waivers",
+    "technical_health",
+    "regression_and_protected_scope",
+    "product_logic",
+    "visual_review",
+    "optional_work",
+    "issues",
+    "final_delivery_approval",
+    "required_criteria_satisfied_or_waived",
+    "required_checks_not_run",
+    "required_approvals_pending",
+    "protected_scope_safe",
+    "final_disposition",
+    "final_disposition_rationale",
+    "next_action"
+  ],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "qa_report_id": { "type": "string", "minLength": 1 },
+    "delivery_revision": { "type": "string", "minLength": 1 },
+    "plan_revision": { "type": "string", "minLength": 1 },
+    "target_delivery_level": { "enum": ["EXPLORATION_PROTOTYPE", "WORKING_MVP", "DEMO_READY", "PRODUCTION_READY"] },
+    "acceptance_criteria_ref": { "type": "string", "minLength": 1 },
+    "technical_qa_reviewer": { "$ref": "#/$defs/reviewer" },
+    "independence_note": { "type": "string" },
+    "criterion_evidence": { "type": "array", "items": { "$ref": "#/$defs/criterionResult" }, "minItems": 1 },
+    "accepted_limitation_waivers": { "type": "array", "items": { "$ref": "#/$defs/waiver" } },
+    "technical_health": { "type": "array", "items": { "$ref": "#/$defs/checkResult" }, "minItems": 1 },
+    "regression_and_protected_scope": { "$ref": "#/$defs/areaResult" },
+    "product_logic": { "$ref": "#/$defs/areaResult" },
+    "visual_review": { "$ref": "#/$defs/visualResult" },
+    "optional_work": { "type": "array", "items": { "$ref": "#/$defs/optionalWorkResult" } },
+    "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
+    "final_delivery_approval": { "$ref": "#/$defs/finalApproval" },
+    "required_criteria_satisfied_or_waived": { "type": "boolean" },
+    "required_checks_not_run": { "type": "array", "items": { "type": "string" } },
+    "required_approvals_pending": { "type": "array", "items": { "type": "string" } },
+    "protected_scope_safe": { "type": ["boolean", "null"] },
+    "final_disposition": { "enum": ["DELIVER", "FIX", "REPLAN", "BLOCKED"] },
+    "final_disposition_rationale": { "type": "string", "minLength": 1 },
+    "next_action": { "$ref": "#/$defs/nextAction" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "final_disposition": { "const": "DELIVER" } }, "required": ["final_disposition"] },
+      "then": {
+        "properties": {
+          "criterion_evidence": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": { "requiredness": { "const": "REQUIRED" }, "status": { "enum": ["FAIL", "NOT_RUN", "BLOCKED"] } },
+                "required": ["requiredness", "status"]
+              }
+            }
+          },
+          "required_criteria_satisfied_or_waived": { "const": true },
+          "required_checks_not_run": { "maxItems": 0 },
+          "required_approvals_pending": { "maxItems": 0 },
+          "protected_scope_safe": { "const": true },
+          "final_delivery_approval": {
+            "type": "object",
+            "properties": { "status": { "const": "APPROVED" }, "authority_valid": { "const": true } },
+            "required": ["status", "authority_valid"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "criterionStatus": { "enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN", "BLOCKED"] },
+    "areaStatus": { "enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN", "BLOCKED", "NOT_APPLICABLE"] },
+    "reviewerType": { "enum": ["HUMAN", "MODEL", "AUTOMATED_CHECK"] },
+    "reviewerIndependence": { "enum": ["INDEPENDENT", "REDUCED", "SELF_REVIEW"] },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "owner", "tool_or_context", "reviewer_type", "reviewer_independence"],
+      "properties": {
+        "role": { "const": "TECHNICAL_QA_REVIEWER" },
+        "owner": { "type": "string", "minLength": 1 },
+        "tool_or_context": { "type": "string", "minLength": 1 },
+        "reviewer_type": { "$ref": "#/$defs/reviewerType" },
+        "reviewer_independence": { "$ref": "#/$defs/reviewerIndependence" }
+      }
+    },
+    "targetScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environments", "platforms", "viewports", "user_scenarios", "technical_checks"],
+      "properties": {
+        "environments": { "type": "array", "items": { "type": "string" } },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "viewports": { "type": "array", "items": { "type": "string" } },
+        "user_scenarios": { "type": "array", "items": { "type": "string" } },
+        "technical_checks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "criterionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_id", "requiredness", "optional_state", "expected_outcome", "target_scope", "evidence", "status", "reviewer", "reviewer_type", "reviewer_independence", "notes_or_unresolved_issue"],
+      "properties": {
+        "criterion_id": { "type": "string", "minLength": 1 },
+        "requiredness": { "enum": ["REQUIRED", "OPTIONAL"] },
+        "optional_state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED", null] },
+        "expected_outcome": { "type": "string", "minLength": 1 },
+        "target_scope": { "$ref": "#/$defs/targetScope" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "status": { "$ref": "#/$defs/criterionStatus" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewer_type": { "$ref": "#/$defs/reviewerType" },
+        "reviewer_independence": { "$ref": "#/$defs/reviewerIndependence" },
+        "notes_or_unresolved_issue": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "requiredness": { "const": "REQUIRED" } }, "required": ["requiredness"] },
+          "then": { "properties": { "optional_state": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "requiredness": { "const": "OPTIONAL" } }, "required": ["requiredness"] },
+          "then": { "properties": { "optional_state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED"] } } }
+        },
+        {
+          "if": {
+            "properties": {
+              "requiredness": { "const": "OPTIONAL" },
+              "optional_state": { "enum": ["UNACTIVATED", "DEFERRED"] }
+            },
+            "required": ["requiredness", "optional_state"]
+          },
+          "then": { "properties": { "status": { "const": "NOT_RUN" } } }
+        }
+      ]
+    },
+    "waiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_id", "accepted_limitation", "user_or_project_impact", "acceptance_reason", "follow_up_requirement", "decided_by", "decision_timestamp_or_revision", "affected_delivery_revision"],
+      "properties": {
+        "criterion_id": { "type": "string", "minLength": 1 },
+        "accepted_limitation": { "type": "string", "minLength": 1 },
+        "user_or_project_impact": { "type": "string", "minLength": 1 },
+        "acceptance_reason": { "type": "string", "minLength": 1 },
+        "follow_up_requirement": { "type": ["string", "null"] },
+        "decided_by": { "type": "string", "minLength": 1 },
+        "decision_timestamp_or_revision": { "type": "string", "minLength": 1 },
+        "affected_delivery_revision": { "type": "string", "minLength": 1 }
+      }
+    },
+    "checkResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "method", "status", "evidence", "reviewer", "reviewer_type", "reviewer_independence"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/areaStatus" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewer_type": { "$ref": "#/$defs/reviewerType" },
+        "reviewer_independence": { "$ref": "#/$defs/reviewerIndependence" }
+      }
+    },
+    "areaResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "notes", "reviewer", "reviewer_type", "reviewer_independence"],
+      "properties": {
+        "status": { "$ref": "#/$defs/areaStatus" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewer_type": { "$ref": "#/$defs/reviewerType" },
+        "reviewer_independence": { "$ref": "#/$defs/reviewerIndependence" }
+      }
+    },
+    "visualResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer", "reviewer_type", "reviewer_independence", "direction_or_reference", "evidence", "notes"],
+      "properties": {
+        "status": { "$ref": "#/$defs/areaStatus" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewer_type": { "$ref": "#/$defs/reviewerType" },
+        "reviewer_independence": { "$ref": "#/$defs/reviewerIndependence" },
+        "direction_or_reference": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "optionalWorkResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "state", "evidence_or_note"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED"] },
+        "evidence_or_note": { "type": "string" }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issue_id", "severity", "area", "description", "workflow_classification", "permission_disposition", "owner", "required_action"],
+      "properties": {
+        "issue_id": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+        "area": { "enum": ["FUNCTIONAL", "TECHNICAL", "REGRESSION", "PROTECTED_SCOPE", "PRODUCT", "VISUAL"] },
+        "description": { "type": "string", "minLength": 1 },
+        "workflow_classification": { "enum": ["AUTO_PROCEED", "HUMAN_VISUAL_REVIEW", "HUMAN_PRODUCT_DECISION", "HUMAN_TECHNICAL_APPROVAL", "REPLAN_REQUIRED", "BLOCKED"] },
+        "permission_disposition": { "description": "Permission-policy disposition only; AUTO_PERMITTED does not assert external permission-interface interaction.", "enum": ["NOT_APPLICABLE", "AUTO_PERMITTED", "HUMAN_PERMISSION_REQUIRED"] },
+        "owner": { "type": "string", "minLength": 1 },
+        "required_action": { "type": "string", "minLength": 1 }
+      }
+    },
+    "finalApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recorded_authority", "decided_by", "status", "authority_valid", "evidence"],
+      "properties": {
+        "recorded_authority": { "type": "string", "minLength": 1 },
+        "decided_by": { "type": ["string", "null"] },
+        "status": { "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "authority_valid": { "type": "boolean" },
+        "evidence": { "type": "string" }
+      }
+    },
+    "nextAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responsible_role", "action"],
+      "properties": { "responsible_role": { "type": "string", "minLength": 1 }, "action": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Coding Orchestrator"
+  short_description: "Orchestrate staged visual coding projects"
+  default_prompt: "Use $visual-coding-orchestrator to structure this visual coding project, route roles, define approvals, and prepare execution and QA handoffs."

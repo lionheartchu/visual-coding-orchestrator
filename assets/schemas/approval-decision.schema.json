@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/visual-coding-orchestrator/approval-decision.schema.json",
+  "title": "Versioned Approval and Permission Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "decision_kind",
+    "decision_status",
+    "revision",
+    "covered_domains",
+    "workflow_classification",
+    "permission_disposition",
+    "summary",
+    "rationale",
+    "confirmed_facts",
+    "assumptions",
+    "scope_change",
+    "protected_scope_impact",
+    "high_risk_technical_boundary",
+    "material_ambiguity",
+    "reversible",
+    "external_side_effect",
+    "optional_work_activation_ids",
+    "additional_reviews",
+    "approval_kind",
+    "approval_outcome",
+    "approved_artifact_revision",
+    "approving_authority",
+    "decided_by",
+    "authority_valid",
+    "limitations_or_excluded_domains",
+    "affected_artifacts",
+    "previous_decision_ids",
+    "superseded_by",
+    "restores_decision_id",
+    "evidence",
+    "next_action"
+  ],
+  "properties": {
+    "decision_id": { "type": "string", "minLength": 1 },
+    "decision_kind": { "enum": ["WORKFLOW_CLASSIFICATION", "OPINION", "REVISION_REQUEST", "FORMAL_APPROVAL"] },
+    "decision_status": { "enum": ["ACTIVE", "SUPERSEDED", "REVOKED"] },
+    "revision": { "type": "string", "minLength": 1 },
+    "covered_domains": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/domain" } },
+    "workflow_classification": { "$ref": "#/$defs/approvalClass" },
+    "permission_disposition": { "$ref": "#/$defs/permissionDisposition" },
+    "summary": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 },
+    "confirmed_facts": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "scope_change": { "type": "boolean" },
+    "protected_scope_impact": { "type": "boolean" },
+    "high_risk_technical_boundary": { "type": "boolean" },
+    "material_ambiguity": { "type": "boolean" },
+    "reversible": { "type": "boolean" },
+    "external_side_effect": { "type": "boolean" },
+    "optional_work_activation_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "additional_reviews": { "type": "array", "uniqueItems": true, "items": { "enum": ["HUMAN_VISUAL_REVIEW", "HUMAN_PRODUCT_DECISION", "HUMAN_TECHNICAL_APPROVAL"] } },
+    "approval_kind": { "enum": ["SINGLE_DOMAIN", "MULTI_DOMAIN", "NOT_APPLICABLE"] },
+    "approval_outcome": { "enum": ["APPROVED", "REJECTED", "PENDING", "NOT_APPLICABLE"] },
+    "approved_artifact_revision": { "type": ["string", "null"] },
+    "approving_authority": { "type": ["string", "null"] },
+    "decided_by": { "type": ["string", "null"] },
+    "authority_valid": { "type": "boolean" },
+    "limitations_or_excluded_domains": { "type": "array", "items": { "type": "string" } },
+    "affected_artifacts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "previous_decision_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "superseded_by": { "type": ["string", "null"] },
+    "restores_decision_id": { "type": ["string", "null"] },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "next_action": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision_kind": { "const": "FORMAL_APPROVAL" } }, "required": ["decision_kind"] },
+      "then": {
+        "properties": {
+          "covered_domains": { "minItems": 1 },
+          "approval_kind": { "enum": ["SINGLE_DOMAIN", "MULTI_DOMAIN"] },
+          "approval_outcome": { "enum": ["APPROVED", "REJECTED"] },
+          "approved_artifact_revision": { "type": "string", "minLength": 1 },
+          "approving_authority": { "type": "string", "minLength": 1 },
+          "decided_by": { "type": "string", "minLength": 1 },
+          "authority_valid": { "const": true }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "approval_kind": { "const": "SINGLE_DOMAIN" } }, "required": ["approval_kind"] },
+      "then": { "properties": { "covered_domains": { "minItems": 1, "maxItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "approval_kind": { "const": "MULTI_DOMAIN" } }, "required": ["approval_kind"] },
+      "then": { "properties": { "covered_domains": { "minItems": 2 } } }
+    },
+    {
+      "if": { "properties": { "decision_status": { "const": "SUPERSEDED" } }, "required": ["decision_status"] },
+      "then": { "properties": { "superseded_by": { "type": "string", "minLength": 1 } } }
+    },
+    {
+      "if": { "properties": { "decision_status": { "const": "ACTIVE" } }, "required": ["decision_status"] },
+      "then": { "properties": { "superseded_by": { "type": "null" } } }
+    }
+  ],
+  "$defs": {
+    "domain": { "enum": ["VISUAL", "PRODUCT", "TECHNICAL", "FINAL_DELIVERY"] },
+    "approvalClass": { "enum": ["AUTO_PROCEED", "HUMAN_VISUAL_REVIEW", "HUMAN_PRODUCT_DECISION", "HUMAN_TECHNICAL_APPROVAL", "REPLAN_REQUIRED", "BLOCKED"] },
+    "permissionDisposition": { "description": "Permission-policy disposition only; AUTO_PERMITTED does not assert that an external permission interface was clicked, executed, or bypassed.", "enum": ["NOT_APPLICABLE", "AUTO_PERMITTED", "HUMAN_PERMISSION_REQUIRED"] }
+  }
+}

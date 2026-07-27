@@ -1,0 +1,45 @@
+{
+  "project": "Saved filter drawer",
+  "plan_revision": "M-1",
+  "status": "APPROVED",
+  "current_stage": "QA_DELIVERY",
+  "target_delivery_level": "DEMO_READY",
+  "prepared_by": "Codex Analyst",
+  "approved_by": "Product owner",
+  "approval_decision_id": "M-PLAN-D1",
+  "approval_evidence": "Approved plan M-1",
+  "permission_policy_ref": ".visual-coding/project-state.md#permission-policy",
+  "confirmed_inputs": ["Use existing side panel", "Preserve search behavior"],
+  "assumptions": [],
+  "constraints": ["Existing tokens", "Keyboard support"],
+  "goal": "Add saved filters without changing search results.",
+  "mvp_scope": ["Drawer", "Apply saved filter", "Keyboard support", "Desktop and mobile demo viewports", "Visual checkpoint"],
+  "renewed_iteration_scope": [],
+  "criteria": [
+    { "id": "M-C1", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "A user opens the drawer and applies a saved filter.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Primary saved-filter flow"], "technical_checks": ["UI tests"] }, "verification": "Run primary scenario." },
+    { "id": "M-C2", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The drawer is keyboard operable and returns focus.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Keyboard-only flow"], "technical_checks": ["Focus assertions"] }, "verification": "Run keyboard checks." },
+    { "id": "M-C3", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The visual checkpoint matches tokens and hierarchy.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px", "Mobile 390px"], "user_scenarios": ["Open populated drawer"], "technical_checks": ["Human visual review"] }, "verification": "Human comparison." },
+    { "id": "M-C4", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Search ranking and pagination remain unchanged.", "target_scope": { "environments": ["Test suite"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Search and paginate"], "technical_checks": ["Regression suite"] }, "verification": "Run regression tests." },
+    { "id": "M-C5", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Desktop and mobile drawer interactions return focus correctly.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px", "Mobile 390px"], "user_scenarios": ["Open, apply, and close drawer"], "technical_checks": ["Focus assertions"] }, "verification": "Run both viewport scenarios." },
+    { "id": "M-C6", "requiredness": "OPTIONAL", "optional_state": "DEFERRED", "expected_outcome": "Saved filters sync across devices.", "target_scope": { "environments": ["Cloud test"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Save on one device and load on another"], "technical_checks": ["Sync integration test"] }, "verification": "Optional sync test." }
+  ],
+  "visual_direction": { "confirmed_direction": ["Existing side-panel pattern"], "mvp_principles": ["Reuse tokens", "Stable results"], "references": ["design/filter-drawer.png"], "human_review_required": true, "named_checkpoint": "Filter drawer interaction checkpoint" },
+  "protected_scope": ["Search ranking", "Pagination URLs", "Analytics event names"],
+  "optional_work": [{ "id": "M-O1", "description": "Cross-device filter sync", "state": "DEFERRED", "activated_by": null, "activation_decision_id": null }],
+  "out_of_scope": ["Required cross-device sync", "Deployment"],
+  "technical_feasibility": { "implementation_complexity": "MEDIUM", "major_constraints": ["Existing query-state adapter", "Keyboard focus"], "expected_impact_area": ["Filter state", "Drawer UI", "Tests"], "primary_risks": ["URL regression", "Mobile focus return"], "simpler_alternatives": ["Desktop-only drawer"], "recommended_implementation_depth": "Demo-ready feature using existing components", "expected_cost_or_effort": "MEDIUM", "tradeoffs": ["Accept limited mobile focus polish for demo speed while preserving behavior"] },
+  "completion_definition": ["Required criteria pass or have an explicit final-delivery waiver", "Optional sync remains nonblocking"],
+  "implementation_accounting": [
+    { "criterion_id": "M-C1", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex Executor", "next_action": null },
+    { "criterion_id": "M-C2", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex Executor", "next_action": null },
+    { "criterion_id": "M-C3", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex Executor", "next_action": null },
+    { "criterion_id": "M-C4", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex Executor", "next_action": null },
+    { "criterion_id": "M-C5", "requiredness": "REQUIRED", "optional_state": null, "execution_basis": "REQUIRED_PLAN_APPROVED", "resolution": "COMPLETED", "owner": "Codex Executor", "next_action": null },
+    { "criterion_id": "M-C6", "requiredness": "OPTIONAL", "optional_state": "DEFERRED", "execution_basis": "NOT_EXECUTABLE", "resolution": "NOT_EXECUTABLE", "owner": null, "next_action": null }
+  ],
+  "plan_steps": [
+    { "id": "M-P1", "owner": "Codex Executor", "executable_criterion_ids": ["M-C1", "M-C2", "M-C3", "M-C4", "M-C5"], "inputs": ["Plan M-1"], "files_or_surfaces": ["Filter state", "Drawer", "Tests"], "expected_result": "Demo-ready saved-filter flow", "validation": ["Scenarios", "Visual checkpoint", "Regression tests"], "dependencies": [], "approval_boundary": "Stop before protected behavior changes" }
+  ],
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "risks": [{ "risk": "Mobile focus return remains incomplete", "likelihood_impact": "Medium/medium", "mitigation": "Record criterion-level evidence and require waiver or fix", "rollback": "Limit the demo to approved stable behavior" }]
+}

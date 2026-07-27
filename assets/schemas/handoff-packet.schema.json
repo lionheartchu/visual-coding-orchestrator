@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/visual-coding-orchestrator/handoff-packet.schema.json",
+  "title": "Cross-tool Handoff Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "handoff_id",
+    "from",
+    "to",
+    "current_stage",
+    "target_delivery_level",
+    "objective",
+    "requested_action",
+    "canonical_artifacts",
+    "active_decision_refs",
+    "confirmed_decisions",
+    "assumptions",
+    "unknown_history",
+    "open_questions",
+    "approved_plan_revision",
+    "acceptance_criteria_ref",
+    "executable_criterion_ids",
+    "protected_scope",
+    "optional_work",
+    "out_of_scope",
+    "approval_authorities",
+    "permission_policy_summary",
+    "workflow_classification",
+    "permission_disposition",
+    "failover",
+    "current_attempt",
+    "completed_work",
+    "current_behavior",
+    "known_failures",
+    "working_set",
+    "checks_run",
+    "unresolved_gates",
+    "deliverables",
+    "expected_return_format",
+    "stop_conditions"
+  ],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "handoff_id": { "type": "string", "minLength": 1 },
+    "from": { "$ref": "#/$defs/endpoint" },
+    "to": { "$ref": "#/$defs/endpoint" },
+    "current_stage": { "enum": ["EXPLORATION", "MVP_DEFINITION", "IMPLEMENTATION", "ITERATION", "QA_DELIVERY"] },
+    "target_delivery_level": { "enum": ["EXPLORATION_PROTOTYPE", "WORKING_MVP", "DEMO_READY", "PRODUCTION_READY"] },
+    "objective": { "type": "string", "minLength": 1 },
+    "requested_action": { "type": "string", "minLength": 1 },
+    "canonical_artifacts": { "type": "array", "items": { "type": "string", "pattern": "\\.md$" }, "minItems": 1 },
+    "active_decision_refs": { "type": "array", "items": { "$ref": "#/$defs/decisionRef" }, "minItems": 1 },
+    "confirmed_decisions": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "unknown_history": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "$ref": "#/$defs/openQuestion" } },
+    "approved_plan_revision": { "type": ["string", "null"] },
+    "acceptance_criteria_ref": { "type": ["string", "null"] },
+    "executable_criterion_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "protected_scope": { "type": "array", "items": { "type": "string" } },
+    "optional_work": { "type": "array", "items": { "$ref": "#/$defs/optionalWork" } },
+    "out_of_scope": { "type": "array", "items": { "type": "string" } },
+    "approval_authorities": { "$ref": "#/$defs/approvalAuthorities" },
+    "permission_policy_summary": { "$ref": "#/$defs/permissionPolicySummary" },
+    "workflow_classification": { "$ref": "#/$defs/approvalClass" },
+    "permission_disposition": { "$ref": "#/$defs/permissionDisposition" },
+    "failover": { "$ref": "#/$defs/failover" },
+    "current_attempt": { "type": ["object", "null"] },
+    "completed_work": { "type": "array", "items": { "type": "string" } },
+    "current_behavior": { "type": "array", "items": { "type": "string" } },
+    "known_failures": { "type": "array", "items": { "type": "string" } },
+    "working_set": { "type": "array", "items": { "$ref": "#/$defs/workingItem" } },
+    "checks_run": { "type": "array", "items": { "$ref": "#/$defs/checkEvidence" } },
+    "unresolved_gates": { "type": "array", "items": { "type": "string" } },
+    "deliverables": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "expected_return_format": { "type": "string", "minLength": 1 },
+    "stop_conditions": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "current_attempt": { "type": "object" } }, "required": ["current_attempt"] },
+      "then": { "properties": { "current_attempt": { "$ref": "#/$defs/attempt" } } }
+    },
+    {
+      "if": { "properties": { "permission_disposition": { "const": "AUTO_PERMITTED" } }, "required": ["permission_disposition"] },
+      "then": {
+        "properties": {
+          "workflow_classification": { "const": "AUTO_PROCEED" },
+          "permission_policy_summary": {
+            "type": "object",
+            "properties": { "applicable_allowlist_item": { "type": "string", "minLength": 1 } },
+            "required": ["applicable_allowlist_item"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "failover": {
+            "type": "object",
+            "properties": { "is_failover": { "const": true } },
+            "required": ["is_failover"]
+          }
+        },
+        "required": ["failover"]
+      },
+      "then": {
+        "properties": {
+          "failover": {
+            "type": "object",
+            "properties": {
+              "reason": { "type": "string", "minLength": 1 },
+              "approved_fallback": { "type": "string", "minLength": 1 },
+              "new_handoff_required": { "const": true }
+            },
+            "required": ["reason", "approved_fallback", "new_handoff_required"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_classification": { "const": "AUTO_PROCEED" },
+          "failover": {
+            "type": "object",
+            "properties": { "is_failover": { "const": true } },
+            "required": ["is_failover"]
+          }
+        },
+        "required": ["workflow_classification", "failover"]
+      },
+      "then": {
+        "properties": {
+          "failover": {
+            "type": "object",
+            "properties": { "technical_approach_remains_valid": { "const": true } },
+            "required": ["technical_approach_remains_valid"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "approvalClass": { "enum": ["AUTO_PROCEED", "HUMAN_VISUAL_REVIEW", "HUMAN_PRODUCT_DECISION", "HUMAN_TECHNICAL_APPROVAL", "REPLAN_REQUIRED", "BLOCKED"] },
+    "permissionDisposition": { "description": "Permission-policy disposition only; AUTO_PERMITTED does not assert that an external permission interface was clicked, executed, or bypassed.", "enum": ["NOT_APPLICABLE", "AUTO_PERMITTED", "HUMAN_PERMISSION_REQUIRED"] },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "owner", "tool_or_context"],
+      "properties": { "role": { "type": "string", "minLength": 1 }, "owner": { "type": "string", "minLength": 1 }, "tool_or_context": { "type": "string", "minLength": 1 } }
+    },
+    "decisionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "revision"],
+      "properties": { "decision_id": { "type": "string", "minLength": 1 }, "revision": { "type": "string", "minLength": 1 } }
+    },
+    "openQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "blocking"],
+      "properties": { "question": { "type": "string", "minLength": 1 }, "blocking": { "type": "boolean" } }
+    },
+    "optionalWork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "state"],
+      "properties": { "id": { "type": "string", "minLength": 1 }, "description": { "type": "string", "minLength": 1 }, "state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED"] } }
+    },
+    "approvalAuthorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visual_decisions", "product_decisions", "technical_approvals", "final_delivery"],
+      "properties": {
+        "visual_decisions": { "type": "string", "minLength": 1 },
+        "product_decisions": { "type": "string", "minLength": 1 },
+        "technical_approvals": { "type": "string", "minLength": 1 },
+        "final_delivery": { "type": "string", "minLength": 1 }
+      }
+    },
+    "permissionPolicySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicable_allowlist_item", "approved_project_root", "approved_network_destination"],
+      "properties": {
+        "applicable_allowlist_item": { "type": ["string", "null"] },
+        "approved_project_root": { "type": "string", "minLength": 1 },
+        "approved_network_destination": { "type": ["string", "null"] }
+      }
+    },
+    "failover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_failover", "reason", "approved_fallback", "changes_reviewer_independence", "new_handoff_required", "technical_approach_remains_valid"],
+      "properties": {
+        "is_failover": { "type": "boolean" },
+        "reason": { "type": ["string", "null"] },
+        "approved_fallback": { "type": ["string", "null"] },
+        "changes_reviewer_independence": { "type": "boolean" },
+        "new_handoff_required": { "type": "boolean" },
+        "technical_approach_remains_valid": { "type": "boolean" }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation_id", "failure_type", "attempt_count", "error_signature", "strategy", "previous_result_summary", "next_allowed_action", "stop_condition"],
+      "properties": {
+        "operation_id": { "type": "string", "minLength": 1 },
+        "failure_type": { "enum": ["TRANSIENT_NETWORK", "DETERMINISTIC", "VISUAL_PRODUCT_DIRECTION", "PERMISSION_CREDENTIAL_AUTHORITY"] },
+        "attempt_count": { "type": "integer", "minimum": 1 },
+        "error_signature": { "type": "string", "minLength": 1 },
+        "strategy": { "type": "string", "minLength": 1 },
+        "previous_result_summary": { "type": "string", "minLength": 1 },
+        "next_allowed_action": { "type": "string", "minLength": 1 },
+        "stop_condition": { "type": "string", "minLength": 1 }
+      }
+    },
+    "workingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location", "relevance", "status"],
+      "properties": { "location": { "type": "string", "minLength": 1 }, "relevance": { "type": "string", "minLength": 1 }, "status": { "type": "string", "minLength": 1 } }
+    },
+    "checkEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check", "method", "status", "evidence"],
+      "properties": {
+        "check": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN", "BLOCKED", "NOT_APPLICABLE"] },
+        "evidence": { "type": "string" }
+      }
+    }
+  }
+}

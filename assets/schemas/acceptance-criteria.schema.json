@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/visual-coding-orchestrator/acceptance-criteria.schema.json",
+  "title": "Implementation Plan and Scoped Acceptance Criteria",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "plan_revision",
+    "status",
+    "current_stage",
+    "target_delivery_level",
+    "prepared_by",
+    "approved_by",
+    "approval_decision_id",
+    "approval_evidence",
+    "permission_policy_ref",
+    "confirmed_inputs",
+    "assumptions",
+    "constraints",
+    "goal",
+    "mvp_scope",
+    "renewed_iteration_scope",
+    "criteria",
+    "visual_direction",
+    "protected_scope",
+    "optional_work",
+    "out_of_scope",
+    "technical_feasibility",
+    "completion_definition",
+    "implementation_accounting",
+    "plan_steps",
+    "execution_guardrails",
+    "risks"
+  ],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "plan_revision": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["DRAFT", "APPROVED", "SUPERSEDED"] },
+    "current_stage": { "enum": ["MVP_DEFINITION", "IMPLEMENTATION", "ITERATION", "QA_DELIVERY"] },
+    "target_delivery_level": { "$ref": "#/$defs/deliveryLevel" },
+    "prepared_by": { "type": "string", "minLength": 1 },
+    "approved_by": { "type": ["string", "null"] },
+    "approval_decision_id": { "type": ["string", "null"] },
+    "approval_evidence": { "type": ["string", "null"] },
+    "permission_policy_ref": { "type": "string", "minLength": 1 },
+    "confirmed_inputs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "goal": { "type": "string", "minLength": 1 },
+    "mvp_scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "renewed_iteration_scope": { "type": "array", "items": { "type": "string" } },
+    "criteria": { "type": "array", "items": { "$ref": "#/$defs/criterion" }, "minItems": 1 },
+    "visual_direction": { "$ref": "#/$defs/visualDirection" },
+    "protected_scope": { "type": "array", "items": { "type": "string" } },
+    "optional_work": { "type": "array", "items": { "$ref": "#/$defs/optionalWork" } },
+    "out_of_scope": { "type": "array", "items": { "type": "string" } },
+    "technical_feasibility": { "$ref": "#/$defs/technicalFeasibility" },
+    "completion_definition": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "implementation_accounting": { "type": "array", "items": { "$ref": "#/$defs/implementationAccounting" }, "minItems": 1 },
+    "plan_steps": { "type": "array", "items": { "$ref": "#/$defs/planStep" }, "minItems": 1 },
+    "execution_guardrails": { "$ref": "#/$defs/executionGuardrails" },
+    "risks": { "type": "array", "items": { "$ref": "#/$defs/risk" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "APPROVED" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "approved_by": { "type": "string", "minLength": 1 },
+          "approval_decision_id": { "type": "string", "minLength": 1 },
+          "approval_evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "current_stage": { "const": "QA_DELIVERY" } }, "required": ["current_stage"] },
+      "then": {
+        "properties": {
+          "implementation_accounting": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "execution_basis": { "enum": ["REQUIRED_PLAN_APPROVED", "OPTIONAL_ACTIVATED"] },
+                  "resolution": { "const": "PENDING" }
+                },
+                "required": ["execution_basis", "resolution"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "deliveryLevel": { "enum": ["EXPLORATION_PROTOTYPE", "WORKING_MVP", "DEMO_READY", "PRODUCTION_READY"] },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "requiredness", "optional_state", "expected_outcome", "target_scope", "verification"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "requiredness": { "enum": ["REQUIRED", "OPTIONAL"] },
+        "optional_state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED", null] },
+        "expected_outcome": { "type": "string", "minLength": 1 },
+        "target_scope": { "$ref": "#/$defs/targetScope" },
+        "verification": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "requiredness": { "const": "REQUIRED" } }, "required": ["requiredness"] },
+          "then": { "properties": { "optional_state": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "requiredness": { "const": "OPTIONAL" } }, "required": ["requiredness"] },
+          "then": { "properties": { "optional_state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED"] } } }
+        }
+      ]
+    },
+    "targetScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environments", "platforms", "viewports", "user_scenarios", "technical_checks"],
+      "properties": {
+        "environments": { "type": "array", "items": { "type": "string" } },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "viewports": { "type": "array", "items": { "type": "string" } },
+        "user_scenarios": { "type": "array", "items": { "type": "string" } },
+        "technical_checks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "visualDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed_direction", "mvp_principles", "references", "human_review_required", "named_checkpoint"],
+      "properties": {
+        "confirmed_direction": { "type": "array", "items": { "type": "string" } },
+        "mvp_principles": { "type": "array", "items": { "type": "string" } },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "human_review_required": { "type": "boolean" },
+        "named_checkpoint": { "type": ["string", "null"] }
+      }
+    },
+    "optionalWork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "state", "activated_by", "activation_decision_id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED"] },
+        "activated_by": { "type": ["string", "null"] },
+        "activation_decision_id": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "enum": ["ACTIVATED", "COMPLETED"] } }, "required": ["state"] },
+          "then": {
+            "properties": {
+              "activated_by": { "type": "string", "minLength": 1 },
+              "activation_decision_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "technicalFeasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementation_complexity", "major_constraints", "expected_impact_area", "primary_risks", "simpler_alternatives", "recommended_implementation_depth", "expected_cost_or_effort", "tradeoffs"],
+      "properties": {
+        "implementation_complexity": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "major_constraints": { "type": "array", "items": { "type": "string" } },
+        "expected_impact_area": { "type": "array", "items": { "type": "string" } },
+        "primary_risks": { "type": "array", "items": { "type": "string" } },
+        "simpler_alternatives": { "type": "array", "items": { "type": "string" } },
+        "recommended_implementation_depth": { "type": "string", "minLength": 1 },
+        "expected_cost_or_effort": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "tradeoffs": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "implementationAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_id", "requiredness", "optional_state", "execution_basis", "resolution", "owner", "next_action"],
+      "properties": {
+        "criterion_id": { "type": "string", "minLength": 1 },
+        "requiredness": { "enum": ["REQUIRED", "OPTIONAL"] },
+        "optional_state": { "enum": ["UNACTIVATED", "ACTIVATED", "COMPLETED", "DEFERRED", null] },
+        "execution_basis": { "enum": ["REQUIRED_PLAN_APPROVED", "OPTIONAL_ACTIVATED", "NOT_EXECUTABLE"] },
+        "resolution": { "enum": ["PENDING", "COMPLETED", "UNRESOLVED", "NOT_EXECUTABLE"] },
+        "owner": { "type": ["string", "null"] },
+        "next_action": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "requiredness": { "const": "REQUIRED" } }, "required": ["requiredness"] },
+          "then": {
+            "properties": {
+              "optional_state": { "type": "null" },
+              "execution_basis": { "const": "REQUIRED_PLAN_APPROVED" },
+              "resolution": { "not": { "const": "NOT_EXECUTABLE" } }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requiredness": { "const": "OPTIONAL" },
+              "optional_state": { "const": "ACTIVATED" }
+            },
+            "required": ["requiredness", "optional_state"]
+          },
+          "then": {
+            "properties": {
+              "execution_basis": { "const": "OPTIONAL_ACTIVATED" },
+              "resolution": { "not": { "const": "NOT_EXECUTABLE" } }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requiredness": { "const": "OPTIONAL" },
+              "optional_state": { "const": "COMPLETED" }
+            },
+            "required": ["requiredness", "optional_state"]
+          },
+          "then": {
+            "properties": {
+              "execution_basis": { "const": "OPTIONAL_ACTIVATED" },
+              "resolution": { "const": "COMPLETED" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requiredness": { "const": "OPTIONAL" },
+              "optional_state": { "enum": ["UNACTIVATED", "DEFERRED"] }
+            },
+            "required": ["requiredness", "optional_state"]
+          },
+          "then": {
+            "properties": {
+              "execution_basis": { "const": "NOT_EXECUTABLE" },
+              "resolution": { "const": "NOT_EXECUTABLE" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "resolution": { "const": "UNRESOLVED" } }, "required": ["resolution"] },
+          "then": {
+            "properties": {
+              "owner": { "type": "string", "minLength": 1 },
+              "next_action": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "planStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "owner", "executable_criterion_ids", "inputs", "files_or_surfaces", "expected_result", "validation", "dependencies", "approval_boundary"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "executable_criterion_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "files_or_surfaces": { "type": "array", "items": { "type": "string" } },
+        "expected_result": { "type": "string", "minLength": 1 },
+        "validation": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "approval_boundary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "executionGuardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transient_network_max_attempts", "deterministic_same_method_max_attempts", "alternate_strategy_max_attempts", "visual_checkpoint_failure_limit", "repeat_denied_permission_attempts", "attempts"],
+      "properties": {
+        "transient_network_max_attempts": { "const": 3 },
+        "deterministic_same_method_max_attempts": { "const": 2 },
+        "alternate_strategy_max_attempts": { "const": 1 },
+        "visual_checkpoint_failure_limit": { "const": 1 },
+        "repeat_denied_permission_attempts": { "const": 0 },
+        "attempts": { "type": "array", "items": { "$ref": "#/$defs/attempt" } }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation_id", "failure_type", "attempt_count", "error_signature", "strategy", "previous_result_summary", "next_allowed_action", "stop_condition"],
+      "properties": {
+        "operation_id": { "type": "string", "minLength": 1 },
+        "failure_type": { "enum": ["TRANSIENT_NETWORK", "DETERMINISTIC", "VISUAL_PRODUCT_DIRECTION", "PERMISSION_CREDENTIAL_AUTHORITY"] },
+        "attempt_count": { "type": "integer", "minimum": 1 },
+        "error_signature": { "type": "string", "minLength": 1 },
+        "strategy": { "type": "string", "minLength": 1 },
+        "previous_result_summary": { "type": "string", "minLength": 1 },
+        "next_allowed_action": { "type": "string", "minLength": 1 },
+        "stop_condition": { "type": "string", "minLength": 1 }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk", "likelihood_impact", "mitigation", "rollback"],
+      "properties": {
+        "risk": { "type": "string", "minLength": 1 },
+        "likelihood_impact": { "type": "string", "minLength": 1 },
+        "mitigation": { "type": "string", "minLength": 1 },
+        "rollback": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

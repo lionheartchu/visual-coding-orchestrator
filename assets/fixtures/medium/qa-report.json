@@ -1,0 +1,33 @@
+{
+  "project": "Saved filter drawer",
+  "qa_report_id": "M-Q1",
+  "delivery_revision": "M-R1",
+  "plan_revision": "M-1",
+  "target_delivery_level": "DEMO_READY",
+  "acceptance_criteria_ref": ".visual-coding/implementation-plan.md#acceptance-criteria",
+  "technical_qa_reviewer": { "role": "TECHNICAL_QA_REVIEWER", "owner": "Codex", "tool_or_context": "Fresh QA context", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "independence_note": "Fresh QA is required by multiple medium-project triggers.",
+  "criterion_evidence": [
+    { "criterion_id": "M-C1", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "A user opens the drawer and applies a saved filter.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Primary saved-filter flow"], "technical_checks": ["UI tests"] }, "evidence": ["Desktop scenario passes"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "M-C2", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The drawer is keyboard operable and returns focus.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px"], "user_scenarios": ["Keyboard-only flow"], "technical_checks": ["Focus assertions"] }, "evidence": ["Desktop focus assertions pass"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "M-C3", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "The visual checkpoint matches tokens and hierarchy.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px", "Mobile 390px"], "user_scenarios": ["Open populated drawer"], "technical_checks": ["Human visual review"] }, "evidence": ["Decision M-D1"], "status": "PASS", "reviewer": "Design owner", "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "M-C4", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Search ranking and pagination remain unchanged.", "target_scope": { "environments": ["Test suite"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Search and paginate"], "technical_checks": ["Regression suite"] }, "evidence": ["Regression suite passes"], "status": "PASS", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": null },
+    { "criterion_id": "M-C5", "requiredness": "REQUIRED", "optional_state": null, "expected_outcome": "Desktop and mobile drawer interactions return focus correctly.", "target_scope": { "environments": ["Local demo"], "platforms": ["Web"], "viewports": ["Desktop 1440px", "Mobile 390px"], "user_scenarios": ["Open, apply, and close drawer"], "technical_checks": ["Focus assertions"] }, "evidence": ["Desktop passes", "Mobile close returns focus to container rather than trigger"], "status": "PARTIAL", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": "Mobile focus restoration is incomplete." },
+    { "criterion_id": "M-C6", "requiredness": "OPTIONAL", "optional_state": "DEFERRED", "expected_outcome": "Saved filters sync across devices.", "target_scope": { "environments": ["Cloud test"], "platforms": ["Web"], "viewports": [], "user_scenarios": ["Save on one device and load on another"], "technical_checks": ["Sync integration test"] }, "evidence": [], "status": "NOT_RUN", "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "notes_or_unresolved_issue": "Deferred optional work." }
+  ],
+  "accepted_limitation_waivers": [{ "criterion_id": "M-C5", "accepted_limitation": "Mobile focus returns to the drawer container rather than the trigger.", "user_or_project_impact": "Mobile keyboard users need one extra navigation step in the demo.", "acceptance_reason": "The demo remains usable and the bounded correction is scheduled.", "follow_up_requirement": "Complete M-F1 before production-ready delivery.", "decided_by": "Product owner", "decision_timestamp_or_revision": "M-W1-r1", "affected_delivery_revision": "M-R1" }],
+  "technical_health": [{ "name": "Build and UI tests", "method": "Existing commands", "status": "PASS", "evidence": ["Build and suite pass"], "reviewer": "Local checks", "reviewer_type": "AUTOMATED_CHECK", "reviewer_independence": "INDEPENDENT" }],
+  "regression_and_protected_scope": { "status": "PASS", "evidence": ["Protected regressions pass"], "notes": [], "reviewer": "Codex QA", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "product_logic": { "status": "PASS", "evidence": ["Primary scenario passes"], "notes": ["Mobile limitation is explicitly waived"], "reviewer": "ChatGPT", "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT" },
+  "visual_review": { "status": "PASS", "reviewer": "Design owner", "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "direction_or_reference": ["design/filter-drawer.png"], "evidence": ["M-D1"], "notes": [] },
+  "optional_work": [{ "id": "M-O1", "state": "DEFERRED", "evidence_or_note": "Cross-device sync is outside demo-ready delivery." }],
+  "issues": [{ "issue_id": "M-I1", "severity": "LOW", "area": "FUNCTIONAL", "description": "Mobile focus restoration is incomplete.", "workflow_classification": "AUTO_PROCEED", "permission_disposition": "AUTO_PERMITTED", "owner": "Executor", "required_action": "Complete follow-up M-F1 before production-ready delivery" }],
+  "final_delivery_approval": { "recorded_authority": "Product owner", "decided_by": "Product owner", "status": "APPROVED", "authority_valid": true, "evidence": "M-W1-r1 accepts the limitation for M-R1" },
+  "required_criteria_satisfied_or_waived": true,
+  "required_checks_not_run": [],
+  "required_approvals_pending": [],
+  "protected_scope_safe": true,
+  "final_disposition": "DELIVER",
+  "final_disposition_rationale": "Required M-C5 is partial but has a matching final-authority waiver; optional M-C6 is nonblocking.",
+  "next_action": { "responsible_role": "Product owner", "action": "Accept demo-ready delivery and track M-F1" }
+}

@@ -1,0 +1,67 @@
+{
+  "project": "Skill trigger refinement",
+  "intake_mode": "EXISTING_PROJECT_ADOPTION",
+  "state_directory": ".visual-coding/",
+  "canonical_format": "MARKDOWN",
+  "canonical_artifact": ".visual-coding/project-state.md",
+  "json_generation_reason": "SCHEMA_VALIDATION",
+  "last_updated": "2026-07-27",
+  "current_stage": "QA_DELIVERY",
+  "project_size": "SMALL",
+  "target_delivery_level": "WORKING_MVP",
+  "current_workflow_classification": "AUTO_PROCEED",
+  "current_permission_disposition": "AUTO_PERMITTED",
+  "goal": "Clarify one GitHub Skill trigger without changing workflow behavior.",
+  "primary_scenario": "The Skill triggers for unresolved PR review feedback.",
+  "authoritative_sources": [{ "location": "SKILL.md", "authority": "AUTHORITATIVE", "note": "Existing Skill contract" }],
+  "stage_evidence": ["The adopted Skill is working and the bounded change is ready for delivery QA."],
+  "size_evidence": ["One reversible metadata edit."],
+  "adopted_baseline": {
+    "current_working_state": "The Skill loads and its existing workflow is functional.",
+    "current_selected_direction": "Preserve the workflow and refine frontmatter only.",
+    "known_constraints": ["Valid concise YAML frontmatter"],
+    "protected_existing_behavior": ["Workflow body", "Bundled resources"],
+    "unresolved_issues": [],
+    "historical_completeness": "PARTIAL",
+    "stage_evidence": ["Existing implementation and tests show this is not an exploration-stage project."]
+  },
+  "stage_assessment": { "entry_criteria_met": ["Implementation complete"], "exit_criteria_met": ["All required criteria mapped", "Delivery approved"], "unmet_exit_criteria": [], "iteration_requested": false },
+  "confirmed_decisions": [{ "statement": "Only frontmatter may change.", "evidence": "Decision S-D1-r1" }],
+  "assumptions": [],
+  "open_questions": [],
+  "constraints": ["Keep the Skill concise."],
+  "protected_scope": ["Workflow body", "Existing scripts and references"],
+  "exploration": {
+    "selected_direction": ["Frontmatter-only refinement"],
+    "rejected_directions": [{ "direction": "Workflow rewrite", "reason": "Outside approved scope", "historical_status": "KNOWN" }],
+    "references": [],
+    "mvp_visual_principles": ["Preserve Markdown hierarchy"],
+    "deferred_polish": ["Broader wording cleanup"]
+  },
+  "mvp_scope": ["Update one description field", "Validate the Skill on local macOS"],
+  "renewed_iteration_scope": [],
+  "optional_work": [{ "id": "S-O1", "description": "Run a Windows smoke validation", "state": "UNACTIVATED", "activated_by": null, "activation_decision_id": null }],
+  "role_assignments": [
+    { "role": "STRATEGIST", "owner": "ChatGPT", "primary_tool_or_context": "Strategy chat", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Confirm trigger intent"], "inputs": ["User request"], "outputs": ["Direction"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "ANALYST", "owner": "Codex", "primary_tool_or_context": "Codex work context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Inspect Skill constraints"], "inputs": ["Repository"], "outputs": ["Plan S-1"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "EXECUTOR", "owner": "Codex", "primary_tool_or_context": "Codex work context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Apply approved edit"], "inputs": ["Plan S-1"], "outputs": ["Updated SKILL.md"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "HUMAN_REVIEWER", "owner": "Project owner", "primary_tool_or_context": "Human review", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Approve consequential decisions"], "inputs": ["Plan"], "outputs": ["Formal decisions"], "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Separate human authority" },
+    { "role": "PRODUCT_REVIEWER", "owner": "ChatGPT", "primary_tool_or_context": "Strategy chat", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Check trigger intent"], "inputs": ["QA evidence"], "outputs": ["Product review"], "reviewer_type": "MODEL", "reviewer_independence": "REDUCED", "reviewer_independence_note": "Shares strategy context" },
+    { "role": "TECHNICAL_QA_REVIEWER", "owner": "Codex", "primary_tool_or_context": "Codex work context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Run local validation"], "inputs": ["Updated Skill"], "outputs": ["QA report"], "reviewer_type": "MODEL", "reviewer_independence": "SELF_REVIEW", "reviewer_independence_note": "Small bounded change reuses Executor context" }
+  ],
+  "qa_independence_assessment": { "fresh_context_required": false, "triggers": [], "rationale": "One low-risk metadata edit with deterministic validation." },
+  "approval_authorities": { "visual_decisions": "Project owner", "product_decisions": "Project owner", "technical_approvals": "Project owner", "final_delivery": "Project owner" },
+  "permission_policy": {
+    "automatic_permission_enabled": true,
+    "approved_project_roots": ["project-root"],
+    "approved_network_destinations": [],
+    "allowlist": ["READ_LIST_SEARCH_PROJECT", "EDIT_APPROVED_SCOPE", "CREATE_APPROVED_PROJECT_FILES", "RUN_LOCAL_CHECKS_AND_DEMO", "INSPECT_LOGS_AND_OUTPUT", "RETRY_APPROVED_NETWORK", "REVERSIBLE_LOCAL_FIX"],
+    "denylist": ["OUTSIDE_PROJECT_ACCESS", "SECRETS_CREDENTIALS_ENV", "DESTRUCTIVE_IMPORTANT_FILES_OR_DATA", "GIT_PUSH_OR_EXTERNAL_WRITES", "DEPLOYMENT_OR_PUBLISHING", "AUTHENTICATION_OR_PAYMENT", "MIGRATIONS", "SYSTEM_LEVEL_INSTALL_OR_PERMISSIONS", "NEW_OR_UNKNOWN_NETWORK_DESTINATIONS", "PROTECTED_SCOPE_MODIFICATION", "UNCLEAR_COMMAND_OR_EXTERNAL_EFFECTS"]
+  },
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "decisions": [{
+    "decision_id": "S-D1", "covered_domains": ["PRODUCT"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "ACTIVE", "revision": "r1", "rationale": "Trigger semantics require product authority.", "workflow_classification": "HUMAN_PRODUCT_DECISION", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "SINGLE_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "S-1", "approving_authority": "Project owner", "decided_by": "Project owner", "authority_valid": true, "limitations_or_excluded_domains": ["Windows validation remains optional and unactivated"], "affected_artifacts": [".visual-coding/implementation-plan.md"], "previous_decision_ids": [], "superseded_by": null, "restores_decision_id": null
+  }],
+  "artifacts": { "implementation_plan": ".visual-coding/implementation-plan.md", "current_handoff": ".visual-coding/handoff-s-1.md", "qa_report": ".visual-coding/qa-report.md", "json_mirror": "assets/fixtures/small/project-state.json" },
+  "next_action": { "responsible_role": "Project owner", "action": "Accept delivery", "required_workflow_classification": "AUTO_PROCEED", "permission_disposition": "NOT_APPLICABLE" }
+}

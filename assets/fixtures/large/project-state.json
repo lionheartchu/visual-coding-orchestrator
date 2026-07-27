@@ -1,0 +1,69 @@
+{
+  "project": "Interactive timeline focus lens",
+  "intake_mode": "EXISTING_PROJECT_ADOPTION",
+  "state_directory": ".visual-coding/",
+  "canonical_format": "MARKDOWN",
+  "canonical_artifact": ".visual-coding/project-state.md",
+  "json_generation_reason": "SCHEMA_VALIDATION",
+  "last_updated": "2026-07-27",
+  "current_stage": "QA_DELIVERY",
+  "project_size": "LARGE_VISUAL",
+  "target_delivery_level": "DEMO_READY",
+  "current_workflow_classification": "AUTO_PROCEED",
+  "current_permission_disposition": "NOT_APPLICABLE",
+  "goal": "Deliver one bounded focus-lens phase without changing export or keyboard navigation.",
+  "primary_scenario": "A user inspects dense timeline events through a local focus lens while retaining context.",
+  "authoritative_sources": [{ "location": "brief/focus-lens-phase.md", "authority": "AUTHORITATIVE", "note": "Bounded phase" }, { "location": "references/focus-lens-keyframe.png", "authority": "REFERENCE", "note": "Restored visual direction" }],
+  "stage_evidence": ["The adopted project is implemented; independent QA and human visual review are complete."],
+  "size_evidence": ["Rendering, input, performance, visual direction, failover, and independent QA are coordinated."],
+  "adopted_baseline": {
+    "current_working_state": "Timeline selection, keyboard navigation, export, and performance harness work before the lens phase.",
+    "current_selected_direction": "Local focus lens restored from the earlier direction.",
+    "known_constraints": ["Frame budget", "Existing data model"],
+    "protected_existing_behavior": ["Export rendering", "Keyboard commands", "Event schema"],
+    "unresolved_issues": ["Persistent lens settings remain out of scope"],
+    "historical_completeness": "COMPLETE",
+    "stage_evidence": ["Working implementation and preserved decision history establish the current QA stage."]
+  },
+  "stage_assessment": { "entry_criteria_met": ["Implementation complete", "Restored direction approved", "Executor failover completed"], "exit_criteria_met": ["All criteria pass", "Independent QA complete", "Delivery approved"], "unmet_exit_criteria": [], "iteration_requested": false },
+  "confirmed_decisions": [{ "statement": "Restore the local focus-lens direction.", "evidence": "L-D2-r1 restores L-D0" }],
+  "assumptions": [],
+  "open_questions": [{ "question": "Should lens settings persist?", "blocking": false, "owner_or_resolution": "Future phase" }],
+  "constraints": ["Maintain frame budget", "Use existing event model"],
+  "protected_scope": ["Export rendering", "Keyboard commands", "Event schema"],
+  "exploration": {
+    "selected_direction": ["Local focus lens with peripheral context"],
+    "rejected_directions": [{ "direction": "Global zoom", "reason": "Lost context in iteration L-D1", "historical_status": "KNOWN" }],
+    "references": [{ "location": "references/focus-lens-keyframe.png", "intended_use": "Hierarchy and falloff" }],
+    "mvp_visual_principles": ["Preserve context", "Readable labels", "Restrained falloff"],
+    "deferred_polish": ["Texture variants", "Persistent preferences"]
+  },
+  "mvp_scope": ["Pointer lens", "Keyboard parity", "Performance guardrail", "Visual checkpoint"],
+  "renewed_iteration_scope": [],
+  "optional_work": [{ "id": "L-O1", "description": "Persist lens settings", "state": "UNACTIVATED", "activated_by": null, "activation_decision_id": null }],
+  "role_assignments": [
+    { "role": "STRATEGIST", "owner": "ChatGPT", "primary_tool_or_context": "Strategy context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": false, "technical_approach_remains_valid": true, "responsibilities": ["Define bounded phase"], "inputs": ["Brief"], "outputs": ["Direction"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "ANALYST", "owner": "Codex", "primary_tool_or_context": "Full-codebase analysis context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Analyze renderer and input"], "inputs": ["Full repository"], "outputs": ["Plan L-1"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "EXECUTOR", "owner": "Execution role", "primary_tool_or_context": "Claude Code implementation context", "fallback_tool_or_context": "Codex fallback implementation context", "failover_conditions": ["Claude Code unavailable", "Claude Code quota-limited", "Claude Code unsuitable for the task"], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Implement plan L-1"], "inputs": ["Handoff L-H1"], "outputs": ["Focus lens"], "reviewer_type": null, "reviewer_independence": null, "reviewer_independence_note": "Not a reviewer assignment" },
+    { "role": "HUMAN_REVIEWER", "owner": "Product and visual director", "primary_tool_or_context": "Human visual review", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Approve product and visual direction"], "inputs": ["Key states"], "outputs": ["L-D2"], "reviewer_type": "HUMAN", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Separate authority" },
+    { "role": "PRODUCT_REVIEWER", "owner": "ChatGPT", "primary_tool_or_context": "Fresh product review", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Check bounded phase"], "inputs": ["QA evidence"], "outputs": ["Review"], "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Fresh context" },
+    { "role": "TECHNICAL_QA_REVIEWER", "owner": "Codex", "primary_tool_or_context": "Independent Codex QA context", "fallback_tool_or_context": null, "failover_conditions": [], "failover_changes_reviewer_independence": false, "new_handoff_required": true, "technical_approach_remains_valid": true, "responsibilities": ["Run demo and checks"], "inputs": ["Implementation", "Plan L-1"], "outputs": ["QA report"], "reviewer_type": "MODEL", "reviewer_independence": "INDEPENDENT", "reviewer_independence_note": "Separate from Codex fallback Executor context" }
+  ],
+  "qa_independence_assessment": { "fresh_context_required": true, "triggers": ["MULTIPLE_FILES_OR_MODULES", "USER_VISIBLE_BEHAVIOR", "VISUAL_CHECKPOINT", "PROTECTED_SCOPE", "SUBMISSION_DEMO_DEPLOYMENT_RELEASE"], "rationale": "Large visual projects always require independent QA." },
+  "approval_authorities": { "visual_decisions": "Product and visual director", "product_decisions": "Product and visual director", "technical_approvals": "Technical lead", "final_delivery": "Product and visual director" },
+  "permission_policy": {
+    "automatic_permission_enabled": true,
+    "approved_project_roots": ["project-root"],
+    "approved_network_destinations": [],
+    "allowlist": ["READ_LIST_SEARCH_PROJECT", "EDIT_APPROVED_SCOPE", "CREATE_APPROVED_PROJECT_FILES", "RUN_LOCAL_CHECKS_AND_DEMO", "INSPECT_LOGS_AND_OUTPUT", "RETRY_APPROVED_NETWORK", "REVERSIBLE_LOCAL_FIX"],
+    "denylist": ["OUTSIDE_PROJECT_ACCESS", "SECRETS_CREDENTIALS_ENV", "DESTRUCTIVE_IMPORTANT_FILES_OR_DATA", "GIT_PUSH_OR_EXTERNAL_WRITES", "DEPLOYMENT_OR_PUBLISHING", "AUTHENTICATION_OR_PAYMENT", "MIGRATIONS", "SYSTEM_LEVEL_INSTALL_OR_PERMISSIONS", "NEW_OR_UNKNOWN_NETWORK_DESTINATIONS", "PROTECTED_SCOPE_MODIFICATION", "UNCLEAR_COMMAND_OR_EXTERNAL_EFFECTS"]
+  },
+  "execution_guardrails": { "transient_network_max_attempts": 3, "deterministic_same_method_max_attempts": 2, "alternate_strategy_max_attempts": 1, "visual_checkpoint_failure_limit": 1, "repeat_denied_permission_attempts": 0, "attempts": [] },
+  "decisions": [
+    { "decision_id": "L-D0", "covered_domains": ["VISUAL"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "SUPERSEDED", "revision": "r1", "rationale": "Initial local-lens direction.", "workflow_classification": "HUMAN_VISUAL_REVIEW", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "SINGLE_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "L-0", "approving_authority": "Product and visual director", "decided_by": "Product and visual director", "authority_valid": true, "limitations_or_excluded_domains": ["Visual domain only"], "affected_artifacts": ["references/focus-lens-keyframe.png"], "previous_decision_ids": [], "superseded_by": "L-D1", "restores_decision_id": null },
+    { "decision_id": "L-D1", "covered_domains": ["PRODUCT", "VISUAL"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "SUPERSEDED", "revision": "r1", "rationale": "Tried global zoom; later evidence showed context loss.", "workflow_classification": "HUMAN_PRODUCT_DECISION", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "MULTI_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "L-0.5", "approving_authority": "Product and visual director", "decided_by": "Product and visual director", "authority_valid": true, "limitations_or_excluded_domains": ["No technical approval"], "affected_artifacts": [".visual-coding/iteration-plan.md"], "previous_decision_ids": ["L-D0"], "superseded_by": "L-D2", "restores_decision_id": null },
+    { "decision_id": "L-D2", "covered_domains": ["PRODUCT", "VISUAL"], "decision_kind": "FORMAL_APPROVAL", "decision_status": "ACTIVE", "revision": "r1", "rationale": "The global-zoom iteration lost spatial context; the earlier local lens is restored through a new decision.", "workflow_classification": "HUMAN_PRODUCT_DECISION", "permission_disposition": "NOT_APPLICABLE", "approval_kind": "MULTI_DOMAIN", "approval_outcome": "APPROVED", "approved_artifact_revision": "L-1", "approving_authority": "Product and visual director", "decided_by": "Product and visual director", "authority_valid": true, "limitations_or_excluded_domains": ["Excludes technical architecture, deployment, and persistent settings"], "affected_artifacts": [".visual-coding/implementation-plan.md", "references/focus-lens-keyframe.png"], "previous_decision_ids": ["L-D1"], "superseded_by": null, "restores_decision_id": "L-D0" }
+  ],
+  "artifacts": { "implementation_plan": ".visual-coding/implementation-plan.md", "current_handoff": ".visual-coding/handoff-l-1.md", "qa_report": ".visual-coding/qa-report.md", "json_mirror": "assets/fixtures/large/project-state.json" },
+  "next_action": { "responsible_role": "Product and visual director", "action": "Accept bounded phase", "required_workflow_classification": "AUTO_PROCEED", "permission_disposition": "NOT_APPLICABLE" }
+}
