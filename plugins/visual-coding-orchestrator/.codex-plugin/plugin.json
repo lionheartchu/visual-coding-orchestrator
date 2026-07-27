@@ -1,0 +1,20 @@
+{
+  "name": "visual-coding-orchestrator",
+  "version": "0.1.0",
+  "description": "Coordinate multi-role workflows for visual-heavy coding projects.",
+  "author": {
+    "name": "lionheartchu",
+    "url": "https://github.com/lionheartchu"
+  },
+  "repository": "https://github.com/lionheartchu/visual-coding-orchestrator",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Visual Coding Orchestrator",
+    "shortDescription": "Orchestrate staged visual coding projects.",
+    "longDescription": "Coordinate multi-role planning, approvals, handoffs, execution, and QA for visual-heavy coding projects.",
+    "developerName": "lionheartchu",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Use $visual-coding-orchestrator to structure this visual coding project and prepare execution and QA handoffs."
+  }
+}

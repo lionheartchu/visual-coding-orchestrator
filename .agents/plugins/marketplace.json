@@ -1,0 +1,20 @@
+{
+  "name": "lionheartchu",
+  "interface": {
+    "displayName": "Lionheartchu"
+  },
+  "plugins": [
+    {
+      "name": "visual-coding-orchestrator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/visual-coding-orchestrator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
