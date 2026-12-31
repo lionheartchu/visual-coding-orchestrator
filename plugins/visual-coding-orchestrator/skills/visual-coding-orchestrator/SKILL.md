@@ -1,11 +1,17 @@
 ---
 name: visual-coding-orchestrator
-description: Structure and coordinate multi-role coding workflows for visual-heavy digital projects and GitHub Skill development across ChatGPT, Codex, and optionally Claude Code. Use to adopt existing projects or start new ones, detect workflow stage and size, route roles and failovers, define scoped plans and acceptance criteria, classify approvals and tool permissions, prepare cross-tool handoffs, control retries, preserve decisions, or run product, technical, regression, and visual QA without automating external-tool switching.
+description: Coordinate staged visual coding projects and skill development when the work needs role assignments, cross-tool handoffs, approval tracking, or independent QA. Use for adopting an existing workflow or starting one. Leave standalone edits, design critiques, and routine tests to the relevant tools unless orchestration is requested.
 ---
 
 # Visual Coding Orchestrator
 
 Coordinate planning, execution, handoffs, approvals, and QA while keeping consequential decisions with recorded authorities.
+
+## Start with the requested outcome
+
+- For a status check, stage assessment, or handoff review, inspect the relevant evidence and report the current stage, gaps, and next decision. Keep the review read-only unless the user requests an update.
+- For a single requested artifact, read the relevant workflow section and use the matching template. Preserve existing decisions and mark missing evidence `UNKNOWN`. A draft grants no approval.
+- For coordinated execution, follow the six modules below. Reuse recorded approvals only where the authority, domain, artifact revision, and scope still match. Ask only for missing decisions.
 
 ## Apply the operating contract
 
@@ -19,7 +25,7 @@ Coordinate planning, execution, handoffs, approvals, and QA while keeping conseq
 
 ## Run the six modules
 
-Read [references/workflow.md](references/workflow.md) before creating or updating artifacts:
+Use [references/workflow.md](references/workflow.md) for the full workflow. Resume at the earliest unmet requirement:
 
 1. Adopt or intake the project and detect the earliest stage whose exit criteria remain unmet.
 2. Route roles, reviewer dimensions, QA independence, and approved failovers.
